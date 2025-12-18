@@ -1,0 +1,208 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a2980);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  color: #fff;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 30px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+nav h2 {
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: #00eaff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: #00eaff;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+  max-width: 520px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- FORM ---------- */
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+input, select {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,234,255,0.5);
+}
+
+/* ---------- BUTTON ---------- */
+button {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00eaff, #0077ff);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,119,255,0.5);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- TASK LIST ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+li {
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+li button {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+/* ---------- TASK STATES ---------- */
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* ---------- POMODORO ---------- */
+.progress-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 30px auto;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 14;
+}
+
+.progress-ring .bg {
+  stroke: rgba(255,255,255,0.2);
+}
+
+.progress-ring .progress {
+  stroke: #00eaff;
+  stroke-dasharray: 565;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.progress-ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#00eaff, #0077ff);
+  border-radius: 10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width: 600px) {
+  .container {
+    margin: 20px;
+  }
+}

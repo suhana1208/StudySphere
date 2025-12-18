@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>StudySphere | Focus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← Planner</a>
+</nav>
+
+<div class="container center">
+  <h1>Pomodoro Focus</h1>
+
+ <div class="progress-ring">
+  <svg width="200" height="200">
+    <circle class="bg" cx="100" cy="100" r="90"/>
+    <circle class="progress" cx="100" cy="100" r="90"/>
+  </svg>
+  <span id="time">25:00</span>
+</div>
+
+
+  <div class="controls">
+    <button onclick="startTimer()">Start</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <p>Sessions Completed: <span id="sessions">0</span></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
